@@ -1,0 +1,971 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color-scheme: light;
+  color: #253d35;
+  background: #f4f1e7;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #c9cabe;
+  border-radius: 9px;
+  color: #203c35;
+  background: #fffdf5;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #e69b54;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+header,
+footer,
+nav,
+.brand,
+footer span,
+.location,
+.actions,
+.kicker,
+.swatches,
+.row,
+.menuBtns {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  height: 85px;
+}
+.brand {
+  gap: 10px;
+  font:
+    bold 29px Georgia,
+    serif;
+  letter-spacing: -1.4px;
+}
+.brand svg {
+  color: #b66941;
+  transform: rotate(-12deg);
+}
+nav {
+  gap: 9px;
+}
+nav button,
+footer button {
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+nav button:last-child {
+  border: 1px solid #c9cabe;
+}
+.lobby {
+  max-width: 1800px;
+  margin: auto;
+  padding: 0 clamp(16px, 3.6vw, 66px);
+}
+.viewport {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lobby .viewport {
+  height: calc(100svh - 162px);
+  min-height: 465px;
+  max-height: 960px;
+  border-radius: 23px;
+  background: linear-gradient(#efcea0, #a8996e);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(30, 42, 34, 0.83),
+      rgba(34, 45, 35, 0.62) 26%,
+      rgba(45, 50, 40, 0.14) 58%,
+      transparent 80%
+    ),
+    linear-gradient(0deg, #483e3438, transparent 36%);
+  pointer-events: none;
+}
+.location {
+  position: absolute;
+  right: 28px;
+  top: 25px;
+  padding: 9px 13px;
+  border: 1px solid #ffffff73;
+  border-radius: 30px;
+  gap: 7px;
+  background: #31433799;
+  color: #fffae8;
+  font: 600 10px/1.3 monospace;
+  letter-spacing: 1.4px;
+}
+.cover {
+  position: absolute;
+  left: clamp(25px, 5.5vw, 90px);
+  bottom: 14%;
+  color: #fff7e5;
+  max-width: 48%;
+}
+.kicker,
+small {
+  font: 700 11px/1.6 monospace;
+  letter-spacing: 2px;
+}
+.kicker {
+  gap: 10px;
+  color: #f4dcad;
+}
+.kicker i {
+  height: 2px;
+  width: 27px;
+  background: #e9b16e;
+}
+.cover h1 {
+  font:
+    normal clamp(63px, 7.9vw, 142px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  margin: 18px 0 5px;
+}
+.cover h1 span {
+  color: #ebb479;
+}
+.tag {
+  font:
+    italic clamp(22px, 2.5vw, 39px)/1.3 Georgia,
+    serif;
+  color: #f0dbb8;
+}
+.cover p {
+  max-width: 365px;
+  line-height: 1.65;
+  color: #fff6e9;
+  margin: 20px 0 28px;
+}
+.primary {
+  border-color: transparent;
+  background: #f5bc78;
+  color: #382c20;
+  min-height: 48px;
+  padding: 12px 24px;
+}
+.actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ghost {
+  background: #35453ee0;
+  border-color: #b2bbac;
+  color: white;
+}
+footer {
+  height: 77px;
+}
+footer span {
+  gap: 10px;
+  font-size: 14px;
+}
+footer i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9aab97;
+}
+footer svg {
+  color: #7f8466;
+}
+.ingame .viewport {
+  height: 100svh;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #25392f66;
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+.dialog {
+  width: min(460px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
+  position: relative;
+  background: #fbf7eb;
+  padding: 34px;
+  border: 1px solid #d7cbb4;
+  border-radius: 21px;
+  box-shadow: 0 20px 70px #192b2340;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: 0;
+  background: none;
+  min-height: 34px;
+  padding: 6px;
+}
+.dialog h2 {
+  font:
+    normal 36px/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 10px 0 22px;
+}
+.dialog p {
+  line-height: 1.55;
+  color: #536154;
+}
+.dialog label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.dialog input:not([type="checkbox"], [type="file"]),
+select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #c5c8b7;
+  background: #fffdf6;
+  border-radius: 7px;
+  padding: 9px;
+  color: #203c35;
+  accent-color: #52755c;
+}
+.dialog input[type="range"] {
+  padding: 0;
+}
+.swatches {
+  gap: 6px;
+}
+.swatches button {
+  padding: 7px 10px;
+}
+.swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.swatches button[aria-pressed="true"] {
+  border-color: #486951;
+  box-shadow: 0 0 0 1px #486951;
+}
+.row,
+.entry {
+  padding: 10px 0;
+  border-bottom: 1px solid #deded0;
+}
+.row {
+  justify-content: space-between;
+  gap: 7px;
+}
+kbd {
+  background: #ebe7d9;
+  padding: 5px 7px;
+  border-radius: 5px;
+}
+.menuBtns {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.entry p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+.toast {
+  position: fixed;
+  z-index: 5;
+  bottom: 12px;
+  right: 16px;
+  max-width: 340px;
+  background: #294334;
+  color: #fff7da;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-size: 14px;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  header {
+    height: 68px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .cover {
+    max-width: 87%;
+    bottom: 9%;
+  }
+  .wash {
+    background: linear-gradient(0deg, #213529ec, transparent 90%);
+  }
+  .location {
+    right: 14px;
+    top: 14px;
+  }
+  .lobby .viewport {
+    height: calc(100svh - 142px);
+    min-height: 460px;
+  }
+  footer span {
+    font-size: 11px;
+  }
+  .dialog {
+    padding: 25px;
+  }
+}
+
+#metrics {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #fff;
+  background: #172c26dd;
+  font: 12px monospace;
+  pointer-events: none;
+}
+
+/* Game HUD */
+.ingame {
+  --gap: clamp(12px, 1.5vw, 24px);
+  font-variant-numeric: tabular-nums;
+}
+.slate {
+  background: linear-gradient(150deg, #203e38fa, #102b2afb);
+  color: #fffbed;
+  border: 1px solid #fff1c44a;
+  border-radius: 17px;
+  box-shadow:
+    0 4px 16px #170e0b33,
+    0 1px 3px #10150b44,
+    inset 0 1px #ffffff10;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.slate svg {
+  flex-shrink: 0;
+}
+.slate kbd {
+  border: 1px solid #ffefbf66;
+  color: #ffe3aa;
+  background: #ffffff12;
+  padding: 2px 6px;
+  min-width: 22px;
+  text-align: center;
+  font:
+    700 12px/1.3 "Segoe UI",
+    sans-serif;
+}
+button.slate:hover {
+  filter: brightness(1.16);
+  border-color: #f4ca81;
+}
+.identity,
+.daytime,
+.tools,
+.dock {
+  position: absolute;
+}
+.identity {
+  display: block;
+  left: var(--gap);
+  top: var(--gap);
+  padding: 12px 15px 14px;
+  text-align: left;
+  width: 245px;
+}
+.identity-row,
+.flexline,
+.daytime,
+.toolbar,
+.hotbar,
+.guide,
+.prompt,
+.cat-title {
+  display: flex;
+  align-items: center;
+}
+.identity-row,
+.flexline {
+  gap: 10px;
+  justify-content: space-between;
+}
+.portrait {
+  flex: none;
+  width: 45px;
+  height: 45px;
+}
+.identity-row div {
+  flex: 1;
+  min-width: 0;
+}
+.identity-row b {
+  display: block;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.identity-row div span {
+  color: #fbd897;
+  font-size: 14px;
+}
+.vitals {
+  display: grid;
+  gap: 6px;
+}
+.identity .vitals {
+  padding-top: 10px;
+  border-top: 1px solid #f6e5bb30;
+  margin-top: 10px;
+}
+.vital {
+  display: grid;
+  grid-template-columns: 18px 57px 1fr 28px;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.vital svg,
+.guide span,
+.pin svg {
+  display: block;
+}
+.track {
+  height: 7px;
+  border-radius: 9px;
+  background: #ffffff2e;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.3s ease-out;
+}
+.vital b {
+  text-align: right;
+}
+.urgent {
+  color: #ffc193;
+}
+.daytime {
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--gap);
+  padding: 10px 16px;
+  gap: 9px;
+  border-radius: 30px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.daytime svg,
+.guide span,
+.quest small,
+.hotbar svg {
+  color: #ffcf86;
+}
+.daytime span {
+  border-left: 1px solid #ffffff47;
+  padding-left: 12px;
+  margin-left: 3px;
+}
+.tools {
+  right: var(--gap);
+  top: var(--gap);
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.toolbar,
+.hotbar {
+  padding: 5px;
+  gap: 2px;
+}
+.toolbar button,
+.hotbar button,
+.guide button {
+  background: none;
+  color: #fffbed;
+  padding: 6px 9px;
+  min-height: 36px;
+  border: 0;
+  font-weight: 600;
+  gap: 7px;
+  border-radius: 11px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.toolbar button:hover,
+.hotbar button:hover,
+.guide button:hover {
+  background: #ffffff21;
+  filter: none;
+}
+.quest {
+  width: 288px;
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  justify-content: stretch;
+  padding: 14px 17px;
+}
+.quest small {
+  font:
+    700 12px/1.4 "Segoe UI",
+    sans-serif;
+  letter-spacing: 1.5px;
+}
+.quest b {
+  font-size: 18px;
+}
+.quest span {
+  color: #f4f4e5;
+}
+.guide {
+  padding: 2px 6px 2px 13px;
+}
+.dock {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  bottom: var(--gap);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+.dock > * {
+  pointer-events: auto;
+}
+.prompt {
+  padding: 7px 9px 7px 16px;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.prompt strong {
+  margin-right: 4px;
+  font-size: 16px;
+}
+.prompt button {
+  font-size: 15px;
+  gap: 7px;
+  padding: 7px 12px;
+  min-height: 38px;
+  color: #17312d;
+  background: #fff9e8;
+  border: none;
+}
+.prompt .gold,
+.hotbar .ready {
+  background: #ffcd82;
+  color: #302616;
+}
+.prompt kbd,
+.hotbar .ready kbd {
+  background: #281d1010;
+  color: #302616;
+  border-color: #5941144d;
+}
+.hotbar .ready svg {
+  color: #302616;
+}
+.hotbar {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+}
+.hotbar button {
+  padding: 9px 12px;
+  min-height: 45px;
+}
+.toast.playing,
+#metrics {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  text-align: center;
+  top: calc(var(--gap) + 55px);
+  bottom: auto;
+  width: max-content;
+  max-width: min(32vw, 360px);
+  background: #102927f7;
+  color: #fff9e3;
+  font-size: 14px;
+  border: 1px solid #ffe9b84a;
+}
+#metrics {
+  top: calc(var(--gap) + 145px);
+  font-size: 12px;
+}
+.dialog .slate {
+  padding: 16px;
+}
+.dialog .vitals {
+  gap: 12px;
+}
+.dialog .vital {
+  font-size: 15px;
+  grid-template-columns: 20px 76px 1fr 32px;
+}
+.cat-title {
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.cat-title .portrait {
+  width: 58px;
+  height: 58px;
+}
+.dialog .track {
+  background: #1e3d3033;
+}
+.dialog .slate .track {
+  background: #ffffff2e;
+}
+.dialog .track i {
+  background: #2d7358;
+}
+.entry.current {
+  border-left: 4px solid #be7331;
+  padding-left: 13px;
+  background: #f5ead0;
+}
+.dialog h2 {
+  padding-right: 18px;
+}
+.dialog small {
+  color: #875021;
+  font-size: 12px;
+}
+.dialog kbd {
+  font:
+    600 14px "Segoe UI",
+    sans-serif;
+}
+.pause .menuBtns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.pause .menuBtns button {
+  padding: 10px 6px;
+}
+.pause .menuBtns button:first-child,
+.pause .menuBtns button:last-child {
+  grid-column: 1/-1;
+}
+.map .dialog {
+  width: min(560px, 100%);
+}
+.town {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 52svh);
+  margin: auto;
+  background: #bdca9c;
+  border: 2px solid #927451;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.streets {
+  width: 100%;
+  height: 100%;
+}
+.town .pin,
+.here {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #42341f66;
+}
+.town .pin {
+  background: #153d36;
+  color: #fff8df;
+  min-height: 0;
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  border: 1px solid #ffedd0;
+}
+.town .pin:hover,
+.town .pin:focus-visible,
+.town .pin[aria-pressed="true"] {
+  background: #ad421e;
+  z-index: 1;
+}
+.here {
+  width: 12px;
+  height: 12px;
+  background: #ffe26b;
+  border: 2px solid #44201a;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (min-width: 970px) {
+  .new.veil {
+    background: linear-gradient(90deg, #16363288, transparent);
+    backdrop-filter: none;
+    justify-items: start;
+    padding-left: 8vw;
+  }
+}
+@media (max-width: 1120px) {
+  .hotbar button {
+    padding: 7px;
+    gap: 5px;
+  }
+  .daytime span {
+    display: none;
+  }
+  .toast.playing,
+  #metrics {
+    max-width: 25vw;
+  }
+}
+@media (max-width: 940px) {
+  .daytime {
+    left: calc(var(--gap) + 253px);
+    transform: none;
+  }
+  .hotbar button {
+    flex-direction: column;
+    min-width: 80px;
+    gap: 2px;
+    padding: 5px 7px;
+    position: relative;
+    font-size: 14px;
+  }
+  .hotbar kbd {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-size: 11px;
+    padding: 0 3px;
+    min-width: 14px;
+  }
+  .hotbar svg {
+    margin-right: 14px;
+  }
+  .hotbar button:first-child svg {
+    margin-right: 30px;
+  }
+  .toolbar kbd {
+    display: none;
+  }
+  .quest {
+    width: 247px;
+  }
+}
+@media (max-width: 790px), (max-height: 590px) {
+  .ingame {
+    --gap: 8px;
+  }
+  .daytime {
+    display: none;
+  }
+  .identity {
+    width: 198px;
+    padding: 8px 10px;
+  }
+  .identity-row kbd,
+  .quest span,
+  .quest small,
+  .toolbar svg {
+    display: none;
+  }
+  .identity-row {
+    gap: 7px;
+  }
+  .portrait {
+    width: 34px;
+    height: 34px;
+  }
+  .identity-row b {
+    font-size: 14px;
+  }
+  .identity .vitals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 9px;
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+  .identity .vital {
+    display: flex;
+    gap: 4px;
+  }
+  .identity .vital span:nth-child(2) {
+    display: none;
+  }
+  .identity .track {
+    flex: 1;
+  }
+  .toolbar button,
+  .guide button {
+    font-size: 14px;
+    padding: 4px 7px;
+    min-height: 32px;
+  }
+  .quest {
+    width: auto;
+    max-width: 210px;
+    padding: 8px 12px;
+  }
+  .quest b,
+  .prompt strong {
+    font-size: 14px;
+  }
+  .tools,
+  .dock {
+    gap: 5px;
+  }
+  .hotbar button {
+    flex-direction: column;
+    min-width: 61px;
+    min-height: 37px;
+    font-size: 13px;
+    padding: 5px 6px;
+    gap: 3px;
+  }
+  .hotbar kbd {
+    display: none;
+  }
+  .hotbar button svg,
+  .hotbar button:first-child svg {
+    margin: 0;
+  }
+  .prompt {
+    padding: 6px 9px;
+    gap: 6px;
+  }
+  .prompt button {
+    padding: 5px 7px;
+    min-height: 33px;
+    font-size: 14px;
+  }
+  .toast.playing,
+  #metrics {
+    max-width: 75vw;
+    top: 158px;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  #metrics {
+    top: 197px;
+  }
+}
+@media (max-width: 550px) {
+  .identity {
+    width: 46vw;
+  }
+  .toolbar {
+    padding: 3px;
+    gap: 0;
+  }
+  .toolbar button {
+    padding: 3px 6px;
+  }
+  .quest,
+  .guide {
+    max-width: 48vw;
+  }
+  .guide span {
+    display: none;
+  }
+  .guide button {
+    white-space: normal;
+    text-align: left;
+  }
+  .guide {
+    padding: 1px 3px;
+  }
+  .hotbar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .hotbar button {
+    min-width: 55px;
+  }
+  .prompt {
+    max-width: 96vw;
+  }
+  .dialog {
+    padding: 24px 18px;
+  }
+  .row button,
+  .swatches button {
+    padding: 7px;
+  }
+  .town .pin {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-height: 490px) {
+  .toast.playing {
+    top: 8px;
+    max-width: 30vw;
+  }
+  .hotbar button {
+    flex-direction: row;
+    min-width: 0;
+  }
+  .hotbar svg {
+    display: none;
+  }
+  .quest {
+    display: none;
+  }
+}
